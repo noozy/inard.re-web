@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inard.re — site en préparation</title>
+<meta name="description" content="LVCI-Inard.re, cabinet de conseil et de coaching numérique de Ludovic Inard. Site en préparation.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Red Hat Display";src:url(/fonts/red-hat-display.woff2) format("woff2");font-weight:500 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/fonts/red-hat-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fond:#F2F5FA;--nuit:#0E1631;--bleu:#2F5BFF;--corail:#FF6542;--cyan:#00BCD9;--gris:#4A5570;--ligne:#D6DCE8;--bleu-pale:#E3EAFF;--bleu-fonce:#2248E0;
+  --titre:"Red Hat Display",system-ui,sans-serif;--texte:"Red Hat Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--fond);color:var(--nuit);font:400 1.0625rem/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+.page{position:relative;overflow:hidden;min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px)}
+.page>:not(.ruban){position:relative;z-index:1}
+header{display:flex;align-items:center;gap:12px}
+header img{width:38px;height:38px}
+.marque{font:800 1.25rem/1 var(--titre);letter-spacing:-.02em}
+.marque b{color:var(--corail);font-weight:800}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:46rem;padding:clamp(48px,10vh,120px) 0}
+.etat{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--bleu-pale);color:var(--bleu-fonce);font:600 .875rem/1 var(--texte);padding:9px 16px;border-radius:999px;margin-bottom:28px}
+.etat i{width:8px;height:8px;border-radius:50%;background:var(--bleu);animation:pouls 2.4s ease-in-out infinite}
+@keyframes pouls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+h1{font:800 clamp(2.6rem,7vw,4.75rem)/1.02 var(--titre);letter-spacing:-.03em}
+.cabinet{font:600 clamp(1.1rem,2.2vw,1.35rem)/1.35 var(--titre);color:var(--bleu);margin-top:14px}
+.baseline{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--gris);margin-top:22px;max-width:36rem}
+.contact{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:40px}
+.bouton{display:inline-block;background:var(--bleu);color:#fff;font:700 1rem/1 var(--texte);text-decoration:none;padding:16px 26px;border-radius:999px;box-shadow:0 6px 0 var(--nuit);transition:transform .15s,box-shadow .15s}
+.bouton:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--nuit)}
+.bouton:active{transform:translateY(6px);box-shadow:0 0 0 var(--nuit)}
+a:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+.contact span{color:var(--gris);font-size:.95rem}
+.en{margin-top:56px;padding-top:24px;border-top:1px solid var(--ligne);max-width:36rem;color:var(--gris);font-size:.95rem}
+.en strong{color:var(--nuit)}
+.en a{color:var(--bleu-fonce)}
+footer{font-size:.85rem;color:var(--gris)}
+.ruban{position:absolute;left:-10%;right:-30%;bottom:-30%;height:70%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+.ruban i{position:absolute;left:0;width:140%;border-radius:999px;transform-origin:30% 50%}
+.ruban i:nth-child(1){top:22%;height:28%;background:linear-gradient(90deg,transparent 0%,#B9C8FF 25%,var(--bleu) 65%,var(--nuit) 100%);transform:rotate(-9deg);animation:flot 18s ease-in-out infinite}
+.ruban i:nth-child(2){top:40%;height:20%;background:linear-gradient(90deg,transparent 5%,#FFC9BB 35%,var(--corail) 70%,#FF9B6B 100%);transform:rotate(-13deg);animation:flot 22s ease-in-out infinite reverse}
+.ruban i:nth-child(3){top:56%;height:14%;background:linear-gradient(90deg,transparent 15%,#B6EEF6 45%,var(--cyan) 100%);transform:rotate(-7deg);animation:flot 26s ease-in-out infinite;opacity:.9}
+@keyframes flot{0%,100%{translate:0 0;rotate:0deg}50%{translate:-3% -6%;rotate:2.5deg}}
+.apparait{opacity:0;transform:translateY(14px);animation:apparait .7s cubic-bezier(.2,.8,.2,1) forwards}
+.apparait:nth-child(2){animation-delay:.08s}.apparait:nth-child(3){animation-delay:.16s}.apparait:nth-child(4){animation-delay:.24s}.apparait:nth-child(5){animation-delay:.32s}.apparait:nth-child(6){animation-delay:.4s}
+@keyframes apparait{to{opacity:1;transform:none}}
+@media (max-width:640px){.ruban{bottom:-18%;height:45%}}
+@media (prefers-reduced-motion:reduce){.ruban i,.etat i{animation:none}.apparait{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="/favicon.svg" alt="" width="38" height="38">
+    <span class="marque">inard<b>.</b>re</span>
+  </header>
+  <main>
+    <p class="etat apparait"><i aria-hidden="true"></i>Site en préparation</p>
+    <h1 class="apparait">Ludovic Inard</h1>
+    <p class="cabinet apparait">LVCI-Inard.re, cabinet de conseil et de coaching numérique</p>
+    <p class="baseline apparait">Maîtrisons votre informatique, avec un cap clair et un plan d'action en main</p>
+    <div class="contact apparait">
+      <a class="bouton" href="mailto:ludovic@inard.re">Écrire à Ludovic</a>
+      <span>ludovic@inard.re</span>
+    </div>
+    <p class="en apparait" lang="en"><strong>Website coming soon.</strong> LVCI-Inard.re is Ludovic Inard's digital consulting and coaching practice. Let's take control of your IT, with a clear course and an action plan in hand. Contact: <a href="mailto:ludovic@inard.re">ludovic@inard.re</a></p>
+  </main>
+  <footer>© 2026 Ludovic Inard · LVCI-Inard.re</footer>
+  <div class="ruban" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+</body>
+</html>
