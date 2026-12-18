@@ -155,14 +155,15 @@ main{overflow-x:clip}
 .bloc-auj .grille{display:grid;grid-template-columns:5fr 7fr;gap:56px;max-width:1240px}
 h2{text-wrap:balance}.bloc p{text-wrap:pretty}
 .bloc-fil{scroll-margin-top:40px}
-@font-face{font-family:"Red Hat Display Italique";src:url(/polices/red-hat-display-italique.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
-.bloc-relie h2{font-family:"Red Hat Display Italique",var(--police-titre);font-style:italic;margin:0;text-align:center;font-size:clamp(34px,4.4vw,60px)}
+.bloc-relie h2{font-family:var(--police-prenom);font-weight:400;letter-spacing:0;line-height:1.15;margin:0;padding:.1em .15em;text-align:center;font-size:clamp(44px,6vw,88px)}
 .encre{display:inline-block;padding:.3em .4em;margin:-.3em -.4em}
 main{position:relative}
 .hero{padding-top:108px;padding-bottom:calc(min(46vh,440px) + 44px)}
 .hero .indice{position:absolute;z-index:1;left:0;right:0;bottom:calc(min(46vh,440px) + 8px);width:max-content;margin:0 auto}
-@media (max-width:960px){.bloc-auj .grille{grid-template-columns:1fr;gap:0}.bloc-relie h2{font-size:clamp(24px,7.6vw,44px)}.fils-regard .bloc .signature{margin-bottom:28px}
+@media (max-width:960px){.bloc-auj .grille{grid-template-columns:1fr;gap:0}.bloc-relie h2{font-size:clamp(34px,11vw,60px)}.fils-regard .bloc .signature{margin-bottom:28px}
   .hero{padding-bottom:calc(300px + 44px)}.hero .indice{bottom:calc(300px + 8px)}}
+@media (max-aspect-ratio:1/1){.hero{display:flex;flex-direction:column}.hero-grille{width:100%;margin-block:auto;grid-template-columns:1fr;gap:clamp(18px,3vh,56px)}}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.nom{--ligne:clamp(114px,19vw,220px)}}
 .anim .rev:not(.vu):not(.encours){opacity:0}
 .anim .encours{--g:linear-gradient(100deg,#000 47.5%,transparent 52.5%);-webkit-mask:var(--g) 100% 0/230% 100% no-repeat;mask:var(--g) 100% 0/230% 100% no-repeat}
 .etincelle,.poussiere,.trainee{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
@@ -228,7 +229,7 @@ Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Gr
     <li class="carte carte-cabinet"><img class="mono" src="/images/lvci-monogramme-nuit.svg" alt="" width="48" height="42">
       <p><strong>LVCI</strong><span>, mon cabinet de conseil et de coaching numérique.</span></p><p class="etiquette">Bientôt disponible</p></li>
     <li class="carte carte-messager">
-      <p><strong>Le Messager XYZ</strong><span>, un projet de second cerveau que je porte, bientôt disponible.</span></p></li>
+      <p><strong>Le Messager XYZ</strong><span>, un projet de second cerveau que je porte, bientôt disponible.</span></p><a class="lien" href="https://lemessager.xyz/"><span>Voir la page</span><svg class="fleche" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5 16 6l-5 4.5"/></svg></a></li>
   </ul>
 </div></section>
 <section class="bloc bloc-auj" id="aujourdhui" aria-labelledby="t-h_auj"><div class="wrap grille rev bloc-rev">
@@ -240,9 +241,9 @@ Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Gr
       <div class="choix-boutons" role="group" aria-labelledby="question" hidden><button type="button" class="choix-bouton" data-pour="poste" aria-pressed="false"><span>Un poste ou une mission longue</span></button><button type="button" class="choix-bouton" data-pour="conseil" aria-pressed="false"><span>Un accompagnement ou un conseil</span></button><button type="button" class="choix-bouton" data-pour="projet" aria-pressed="false"><span>Un projet à construire ensemble</span></button><button type="button" class="choix-bouton" data-pour="defaut" aria-pressed="false"><span>Je veux simplement faire connaissance</span></button></div>
       <ul class="chemins" aria-live="polite"><li class="chemin" data-chemin="defaut" id="chemin-defaut">
       <p class="reponse">Je veux simplement faire connaissance</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Écrivez-moi</span></a></p></li><li class="chemin" data-chemin="poste" id="chemin-poste">
-      <p class="reponse">Un poste ou une mission longue</p><p class="accroche">Un DSI qui a déjà tenu des postes difficiles, qu&#x27;il s&#x27;agisse de redresser un service en crise, de tenir la sécurité ou de porter une stratégie jusqu&#x27;à la direction.</p><p class="accroche">Quelqu&#x27;un qui tient un poste de direction dès le premier jour, et pour la durée qu&#x27;il vous faut.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Parlons de votre mission</span></a><a class="bouton trait" href="/parcours/"><span>Lire mon parcours</span></a></p></li><li class="chemin" data-chemin="conseil" id="chemin-conseil">
+      <p class="reponse">Un poste ou une mission longue</p><p class="accroche">Un DSI qui a déjà tenu des postes difficiles, qu&#x27;il s&#x27;agisse de redresser un service en crise, de tenir la sécurité ou de porter une stratégie jusqu&#x27;à la direction.</p><p class="accroche">Quelqu&#x27;un qui tient un poste de direction dès le premier jour, et pour la durée qu&#x27;il vous faut.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Parlons de votre mission</span></a><a class="bouton trait" href="/cv/CV-Ludovic-Inard.pdf" download><span>Télécharger mon CV</span></a></p></li><li class="chemin" data-chemin="conseil" id="chemin-conseil">
       <p class="reponse">Un accompagnement ou un conseil</p><p class="accroche">Reprendre le contrôle de votre informatique et de l&#x27;IA, sans jargon, en gardant la décision.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Écrivez-moi</span></a></p></li><li class="chemin" data-chemin="projet" id="chemin-projet">
-      <p class="reponse">Un projet à construire ensemble</p><p class="accroche">Un associé qui a déjà dirigé une entreprise, levé des fonds et construit des équipes, et qui sait réparer quand ça casse.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Proposer un échange</span></a><a class="bouton trait" href="/#fils"><span>Découvrir mes fils et mes projets</span></a></p></li></ul>
+      <p class="reponse">Un projet à construire ensemble</p><p class="accroche">Un associé qui a déjà dirigé une entreprise, levé des fonds et construit des équipes, et qui sait réparer quand ça casse.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Proposer un échange</span></a></p></li></ul>
     </div>
   </div>
 </div></section>
