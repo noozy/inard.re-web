@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-version="2" data-etat="anime" data-choix="defaut">
+<html lang="fr" data-version="2" data-etat="anime" data-choix="defaut" data-eclair="equilibree">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -183,6 +183,9 @@ main{position:relative}
 @media (prefers-reduced-motion:reduce){.anim .rev{opacity:1!important;-webkit-mask:none!important;mask:none!important}.etincelle,.poussiere,.trainee{display:none}.anim .indice svg{animation:none!important}}
 @media print{.anim .rev{opacity:1!important;-webkit-mask:none!important;mask:none!important}.etincelle,.poussiere,.trainee{display:none}}
 .carte .etiquette{align-self:flex-start;margin:0}.carte-cabinet .etiquette{padding-right:14px}
+.eclair{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+.copie{position:absolute;z-index:1;pointer-events:none;white-space:nowrap;color:#fff}
+.copie.contour{color:transparent;-webkit-text-stroke:1.6px #E3EAFF}
 </style>
 <script>(function(h){h.classList.add("js");window.entree=new Promise(function(ok){
 if(h.dataset.etat!=="anime"||matchMedia("(prefers-reduced-motion: reduce)").matches)return ok(false);
@@ -265,8 +268,8 @@ Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Gr
   boutons.forEach(function (b) { b.addEventListener("click", function () { choisir(b.dataset.pour); }); });
   choisir(h.dataset.choix || "defaut");
   var menu = document.querySelector(".menu"); menu.addEventListener("click", function (e) { if (e.target.closest("a")) menu.open = false; });
-  var ENTREE = { ".prenom .encre": [0, 1300], ".famille .encre": [260, 1050], "#t-bienvenue": [380, 850], ".invitation": [240, 1000], ".hero .indice": [380, 480] },
-      TRESSE = [480, 2600], BLOC = { trace: 2200, trajet: 320, accel: 0.9, mini: 1500, seul: 1200 },   
+  var ENTREE = { ".prenom .encre": [0, 1300], ".famille .encre": [260, 1050], "#t-bienvenue": [340, 0], ".invitation": [240, 850], ".hero .indice": [300, 480] },
+      TRESSE = [400, 2250], BLOC = { trace: 2200, trajet: 320, accel: 0.9, mini: 1500, seul: 1200 },   
       TRAINEE = { temps: 260, longueur: 150, demi: 3.2 };
   var svg = document.querySelector(".fils"), anim = h.classList.contains("anim"), t = null;
   function vis() { var b = svg.getBoundingClientRect(), s = Math.max(b.width / TresseV1.W, b.height / TresseV1.H); return b.width / s; }
@@ -313,8 +316,79 @@ Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Gr
       q.animate([{ opacity: 0.95, transform: b }, { opacity: 0, transform: b + " translate(" + (Math.cos(a) * 12).toFixed(1) + "px," + (10 + Math.sin(a) * 10).toFixed(1) + "px) scale(.3)" }], { duration: 780, easing: "ease-out" }); }
   }
   function ouvre(el, e) { var v = ((1.15 - e) / 1.3 * 100).toFixed(2) + "% 0"; el.style.webkitMaskPosition = v; el.style.maskPosition = v; }
-  function montre(el) { if (el.classList.contains("vu")) return; el.classList.remove("encours"); el.classList.add("vu"); el.style.webkitMaskPosition = el.style.maskPosition = "";
+  function montre(el) { if (el.classList.contains("vu")) return; if (el === h1 && frappe) frappe.fin(true); el.classList.remove("encours"); el.classList.add("vu"); el.style.webkitMaskPosition = el.style.maskPosition = "";
     window.ETINCELLE.ordre.push(el.id || el.className); }
+  var h1 = document.querySelector("#t-bienvenue"), genre = h.dataset.eclair, frappe = null, V = { ecrit: 220, fissure: 340, grave: 640, reprise: 580, repare: 700, n: 13, e: 15, l: 7, ecart: 3, z: [8, 18, 5], feu: 8 };
+  function borne(u) { return Math.max(0, Math.min(1, u)); }
+  function prepare() {
+    var M = main.getBoundingClientRect(), Q = h1.getBoundingClientRect(), o = document.createRange(); o.selectNodeContents(h1);
+    var b = o.getBoundingClientRect(), X = b.left - M.left, Y = b.top - M.top, W = b.width, H = b.height, droite = hero.offsetWidth, k = H / 80, etroit = innerWidth < 961;
+    var sobre = genre === "sobre", fort = genre === "expressive", graine = 7, I = [X + W * .2, Y + H * .42], C = [], svg, coupe, trous, couture, feux, parti = false, revient = false;
+    function alea() { graine = graine * 16807 % 2147483647; return graine / 2147483647; }
+    function casse(a, c, n, e, droit) { var L = [a, c]; n = Math.ceil(Math.log(n) / Math.LN2) + 1;
+      for (; n > 0; n--, e *= .56) { var N = [L[0]]; for (var i = 1; i < L.length; i++) { var p = L[i - 1], q = L[i], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, u = .38 + .24 * alea(), d = (alea() - .5) * 2 * Math.min(e, l * .42);
+          var x = p[0] + dx * u - dy / l * d, y = p[1] + dy * u + dx / l * d; if (droit) x = Math.max(p[0] + .2 * dx, Math.min(q[0] - .2 * dx, x)); N.push([x, y], q); } L = N; } return L; }
+    function chemin(L) { return L.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(""); }
+    function lame(L, w) { var a = [], c = []; L.forEach(function (p, i) { var q = L[Math.max(0, i - 1)], s = L[Math.min(L.length - 1, i + 1)], dx = s[0] - q[0], dy = s[1] - q[1], l = Math.hypot(dx, dy) || 1, d = w * (1 - i / (L.length - 1)) / 2;
+        a.push([p[0] - dy / l * d, p[1] + dx / l * d]); c.unshift([p[0] + dy / l * d, p[1] - dx / l * d]); }); return chemin(a.concat(c)) + "Z"; }
+    function debutDe(L, q) { var n = q * (L.length - 1), i = Math.floor(n), u = n - i, P = L.slice(0, i + 1); if (u > 0) P.push([L[i][0] + (L[i + 1][0] - L[i][0]) * u, L[i][1] + (L[i + 1][1] - L[i][1]) * u]); return P; }
+    function trait(d, at, dans) { var p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); for (var c in at) p.setAttribute(c, at[c]); (dans || svg).appendChild(p); return p; }
+    var bout = sobre ? [X + W * .8, Y + H * .64] : fort ? [droite + 4, Y + H * 1.25] : [Math.min(X + W * 1.12, droite - 8), Y + H * .74];
+    var F = casse(I, bout, V.n, V.e * k, true), large = V.l * Math.max(.7, k), ecart = V.ecart * Math.max(.7, k);
+    function surF(x) { for (var i = 1; i < F.length; i++) if (F[i][0] >= x) { var a = F[i - 1], c = F[i]; return a[1] + (c[1] - a[1]) * (x - a[0]) / ((c[0] - a[0]) || 1); } return bout[1]; }
+    function ligne(a, c) { return [[a, surF(a)]].concat(F.filter(function (p) { return p[0] > a && p[0] < c; }), [[c, surF(c)]]); }
+    var B = (sobre ? [] : fort ? [[.08, -30, 120, 6], [.34, 54, 104, 6], [.6, 60, etroit ? 90 : -96, 6], [.8, 46, 84, 5]] : [[.36, 30, 50, 4], [.7, 44, etroit ? 46 : -50, 4]]).map(function (q) {
+      var a = F[Math.round(q[0] * (F.length - 1))]; return { x: a[0], L: casse(a, [a[0] + q[1] * k, a[1] + q[2] * k], q[3], 12 * k) }; });
+    function impact() {
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "eclair"); svg.setAttribute("width", droite); svg.setAttribute("height", hero.offsetHeight); svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = '<linearGradient id="couture" gradientUnits="userSpaceOnUse"><stop stop-color="#F2B544" stop-opacity="0"/><stop offset="1" stop-color="#F2B544"/></linearGradient><g/><g/>';
+      var vide = { fill: "#0E1631", stroke: "#9DB2FF", "stroke-width": 1.1, "stroke-opacity": .85 };
+      trous = B.map(function () { return trait("", vide); }); coupe = trait("", vide);
+      couture = trait("", { fill: "none", stroke: "url(#couture)", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      feux = svg.querySelector("g"); svg.appendChild(feux);
+      var dep = etroit ? sobre ? [X + W * 1.25, Y + H * .5] : [droite + 4, Y + H * (fort ? .9 : .55)] : sobre ? [I[0] + 26 * k, I[1] - 120 * k] : [I[0] + (fort ? 120 : 70) * k, 64];
+      var Z = casse(dep, I, V.z[0], V.z[1] * k), w = V.z[2] * 1.25 * Math.max(.75, k), z = function (u) { return Z[Math.round(u * (Z.length - 1))]; }, J = [];
+      function rameau(u, large, tel, n, e) { var a = z(u), d = etroit ? tel : large; J.push(casse(a, [a[0] + d[0] * k, a[1] + d[1] * k], n, e * k)); }
+      if (!sobre) rameau(.4, [62, 46], [-46, 66], 4, 10);
+      if (fort) { rameau(.2, [-84, 58], [-60, 96], 5, 14); rameau(.62, [74, 30], [-34, 70], 4, 10); }
+      J.forEach(function (j) { trait(lame(j, w * .6 / 1.25), { fill: "#fff", stroke: "#9DB2FF", "stroke-width": 2, "paint-order": "stroke" }, feux); });
+      trait(lame(Z.slice().reverse(), w), { fill: "#fff", stroke: "#9DB2FF", "stroke-width": 3, "paint-order": "stroke" }, feux);
+      for (var n = 0; n < V.feu; n++) { var a = alea() * 6.28, r = (16 + 16 * alea()) * k; trait(chemin([[I[0] + Math.cos(a) * 9 * k, I[1] + Math.sin(a) * 9 * k], [I[0] + Math.cos(a) * r, I[1] + Math.sin(a) * r]]), { stroke: "#F2B544", "stroke-width": 1.6, "stroke-linecap": "round" }, feux); }
+      feux.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: 380, easing: "ease-out", fill: "forwards" });
+      var s = getComputedStyle(h1);
+      for (n = 0; n < 8; n++) { var c = document.createElement("span"); c.className = n < 4 ? "copie" : "copie contour"; c.setAttribute("aria-hidden", "true"); c.textContent = h1.textContent;
+        c.style.font = s.font; c.style.letterSpacing = s.letterSpacing; c.style.left = Q.left - M.left + "px"; c.style.top = Q.top - M.top + "px"; main.appendChild(c); C.push(c); }
+      main.insertBefore(svg, tr); h1.style.color = "transparent"; ouvre(h1, 1.15); window.ETINCELLE.eclairs = (window.ETINCELLE.eclairs || 0) + 1;
+    }
+    function decoupe(i, L, dx, dy) { C[i].style.clipPath = L ? "polygon(" + L.map(function (p) { return (p[0] - Q.left + M.left).toFixed(1) + "px " + (p[1] - Q.top + M.top).toFixed(1) + "px"; }).join() + ")" : "inset(50%)"; C[i].style.transform = dx ? "translate(" + dx + "px," + dy + "px)" : ""; }
+    function morceau(i, x0, x1, a, c) { var ht = Y - 40, bs = Y + H + 40, u0 = Math.max(x0, a), u1 = Math.min(x1, c);
+      function plein(j, g, d) { decoupe(j, d - g > .5 && [[g, ht], [d, ht], [d, bs], [g, bs]], 0, 0); }
+      if (!ecart || u1 - u0 < 1) { plein(i, x0, x1); for (var j = 1; j < 4; j++) decoupe(i + j); return; }
+      var L = ligne(u0, u1); plein(i, x0, u0); plein(i + 3, u1, x1);
+      decoupe(i + 1, [[u0, ht], [u1, ht]].concat(L.slice().reverse()), ecart * .5, -ecart * .6); decoupe(i + 2, L.concat([[u1, bs], [u0, bs]]), -ecart * .5, ecart * .6); }
+    return { I: I, e: (I[0] - Q.left + M.left) / Q.width,
+      joue: function (t, ms) {
+        if (!parti) { parti = true; voit(false); impact(); }
+        var f = borne(t / V.fissure), q = borne((t - V.reprise) / V.repare), L = bout[0] - I[0];
+        var xc = I[0] + L * f * (2 - f), xr = I[0] + L * doux(q), xg = X + W * (.2 + .84 * borne(t / V.grave)), xb = X + W * (.2 + .84 * borne((t - 160) / V.grave));
+        morceau(0, X - 6, xb, xr, xc); morceau(4, xb, xg, xr, xc);
+        coupe.setAttribute("d", xc - xr > 1 ? lame(ligne(xr, xc), large * (1 - q * .6)) : "");
+        B.forEach(function (g, i) { var n = Math.min(borne((xc - g.x) / (70 * k)), 1 - borne((xr - g.x) / (80 * k)), borne((1 - q) / .12)); trous[i].setAttribute("d", n > .02 ? lame(debutDe(g.L, n), large * .6 * n) : ""); });
+        if (q > 0) { var y = surF(xr), gr = svg.firstChild; if (!revient) { revient = true; hist = []; voit(true); }
+          couture.setAttribute("d", xr - I[0] > 1 ? chemin(ligne(I[0], xr)) : ""); gr.setAttribute("x1", xr - Math.max(220 * k, L * .6)); gr.setAttribute("x2", xr); gr.setAttribute("y1", y); gr.setAttribute("y2", y);
+          pose({ x: xr, y: y }, ms); }
+        return q >= 1; },
+      fin: function (net) { C.forEach(function (c) { c.remove(); }); h1.style.color = ""; frappe = null; if (!svg) return;
+        if (net) return svg.remove();
+        svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "forwards" }).onfinish = function () { svg.remove(); }; } };
+  }
+  function etape(c, ms) {
+    if (h1.classList.contains("vu")) return true;
+    if (!c.debut) { c.debut = ms; h1.classList.add("encours"); voit(true); frappe = prepare(); }
+    var t = ms - c.debut; if (t >= V.ecrit) { if (!frappe.joue(t - V.ecrit, ms)) return false; frappe.fin(false); montre(h1); return true; }
+    var w = t / V.ecrit, e = -0.06 + (frappe.e + 0.06) * doux(w), p = place(h1, e);
+    ouvre(h1, e); pose({ x: p.x + (frappe.I[0] - p.x) * w, y: p.y + (frappe.I[1] - p.y) * w }, ms); return false;
+  }
   function lance() { if (!tourne) { tourne = true; requestAnimationFrame(image); } }
   function prend(ms) {
     while (file.length > 1 && file[0].bloc) { var f = file.shift(); nb++; seul(f.el, -0.06, BLOC.seul); }
@@ -339,6 +413,7 @@ Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Gr
       voit(true);
       pose({ x: c.de.x + dx * v, y: c.de.y + dy * v - Math.min(46, Math.sqrt(dx * dx + dy * dy) * 0.14) * Math.sin(Math.PI * v) }, ms); }
     else if (!c.el) { cours = null; tresse(TRESSE[1]); }                                     
+    else if (c.el === h1) { if (etape(c, ms)) cours = null; }
     else { if (!c.debut) { c.debut = ms; c.el.classList.add("encours"); voit(true); }
       var w = Math.min(1, (ms - c.debut) / c.trace), e = -0.06 + 1.12 * doux(w);
       ouvre(c.el, e); pose(place(c.el, e), ms);
