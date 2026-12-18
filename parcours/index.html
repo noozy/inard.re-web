@@ -165,7 +165,7 @@ h2 .signe{display:inline-block;vertical-align:.12em;margin-right:14px}
 @media (max-width:960px){.contact-grille{grid-template-columns:1fr;gap:32px}.champs-2{grid-template-columns:1fr}.formulaire{padding:28px 20px 22px}
   .bientot{padding:72px 0 calc(240px + 16px)}.bientot .fils{height:240px}}
 </style>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <header class="entete"><div class="wrap">
@@ -188,9 +188,6 @@ h2 .signe{display:inline-block;vertical-align:.12em;margin-right:14px}
   <ul><li><a href="mailto:ludovic@inard.re">ludovic@inard.re</a></li><li><a href="https://www.linkedin.com/in/ludovic-inard-8066199/">LinkedIn</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/mentions-legales/#confidentialite">Confidentialité</a></li></ul>
 </div></footer>
 <script src="/tresse.js"></script>
-<script>
-(function () { var svg = document.querySelector(".fils"); if (!svg || !window.TresseV1) return;
-  var t = TresseV1.dessine(svg, { piste: "a", fond: "clair", reduit: true }); t.regle(1); })();
-</script>
+<script>!function(){var e=document.querySelector(".fils");e&&window.TresseV1&&TresseV1.dessine(e,{piste:"a",fond:"clair",reduit:!0}).regle(1)}();</script>
 </body>
 </html>
