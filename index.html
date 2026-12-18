@@ -1,78 +1,374 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-version="2" data-etat="anime" data-choix="defaut">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>inard.re — site en préparation</title>
-<meta name="description" content="LVCI-Inard.re, cabinet de conseil et de coaching numérique de Ludovic Inard. Site en préparation.">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludovic Inard · DSI et directeur des opérations · cybersécurité, données et IA</title>
+<meta name="description" content="Ludovic Inard, DSI : IA, IT et cybersécurité. Mes forces CliftonStrengths (Gallup) : Restaurer, Stratégique, Connexion, Inclusion et Réalisateur.">
+<link rel="canonical" href="https://inard.re/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ludovic Inard · DSI et directeur des opérations · cybersécurité, données et IA">
+<meta property="og:description" content="Ludovic Inard, DSI : IA, IT et cybersécurité. Mes forces CliftonStrengths (Gallup) : Restaurer, Stratégique, Connexion, Inclusion et Réalisateur.">
+<meta property="og:url" content="https://inard.re/">
+<meta name="theme-color" content="#F2F5FA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Red Hat Display";src:url(/fonts/red-hat-display.woff2) format("woff2");font-weight:500 900;font-display:swap}
-@font-face{font-family:"Red Hat Text";src:url(/fonts/red-hat-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--fond:#F2F5FA;--nuit:#0E1631;--bleu:#2F5BFF;--corail:#FF6542;--cyan:#00BCD9;--gris:#4A5570;--ligne:#D6DCE8;--bleu-pale:#E3EAFF;--bleu-fonce:#2248E0;
-  --titre:"Red Hat Display",system-ui,sans-serif;--texte:"Red Hat Text",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{background:var(--fond);color:var(--nuit);font:400 1.0625rem/1.6 var(--texte);-webkit-font-smoothing:antialiased}
-.page{position:relative;overflow:hidden;min-height:100%;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px)}
-.page>:not(.ruban){position:relative;z-index:1}
-header{display:flex;align-items:center;gap:12px}
-header img{width:38px;height:38px}
-.marque{font:800 1.25rem/1 var(--titre);letter-spacing:-.02em}
-.marque b{color:var(--corail);font-weight:800}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:46rem;padding:clamp(48px,10vh,120px) 0}
-.etat{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--bleu-pale);color:var(--bleu-fonce);font:600 .875rem/1 var(--texte);padding:9px 16px;border-radius:999px;margin-bottom:28px}
-.etat i{width:8px;height:8px;border-radius:50%;background:var(--bleu);animation:pouls 2.4s ease-in-out infinite}
-@keyframes pouls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-h1{font:800 clamp(2.6rem,7vw,4.75rem)/1.02 var(--titre);letter-spacing:-.03em}
-.cabinet{font:600 clamp(1.1rem,2.2vw,1.35rem)/1.35 var(--titre);color:var(--bleu);margin-top:14px}
-.baseline{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--gris);margin-top:22px;max-width:36rem}
-.contact{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:40px}
-.bouton{display:inline-block;background:var(--bleu);color:#fff;font:700 1rem/1 var(--texte);text-decoration:none;padding:16px 26px;border-radius:999px;box-shadow:0 6px 0 var(--nuit);transition:transform .15s,box-shadow .15s}
-.bouton:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--nuit)}
-.bouton:active{transform:translateY(6px);box-shadow:0 0 0 var(--nuit)}
-a:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
-.contact span{color:var(--gris);font-size:.95rem}
-.en{margin-top:56px;padding-top:24px;border-top:1px solid var(--ligne);max-width:36rem;color:var(--gris);font-size:.95rem}
-.en strong{color:var(--nuit)}
-.en a{color:var(--bleu-fonce)}
-footer{font-size:.85rem;color:var(--gris)}
-.ruban{position:absolute;left:-10%;right:-30%;bottom:-30%;height:70%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
-.ruban i{position:absolute;left:0;width:140%;border-radius:999px;transform-origin:30% 50%}
-.ruban i:nth-child(1){top:22%;height:28%;background:linear-gradient(90deg,transparent 0%,#B9C8FF 25%,var(--bleu) 65%,var(--nuit) 100%);transform:rotate(-9deg);animation:flot 18s ease-in-out infinite}
-.ruban i:nth-child(2){top:40%;height:20%;background:linear-gradient(90deg,transparent 5%,#FFC9BB 35%,var(--corail) 70%,#FF9B6B 100%);transform:rotate(-13deg);animation:flot 22s ease-in-out infinite reverse}
-.ruban i:nth-child(3){top:56%;height:14%;background:linear-gradient(90deg,transparent 15%,#B6EEF6 45%,var(--cyan) 100%);transform:rotate(-7deg);animation:flot 26s ease-in-out infinite;opacity:.9}
-@keyframes flot{0%,100%{translate:0 0;rotate:0deg}50%{translate:-3% -6%;rotate:2.5deg}}
-.apparait{opacity:0;transform:translateY(14px);animation:apparait .7s cubic-bezier(.2,.8,.2,1) forwards}
-.apparait:nth-child(2){animation-delay:.08s}.apparait:nth-child(3){animation-delay:.16s}.apparait:nth-child(4){animation-delay:.24s}.apparait:nth-child(5){animation-delay:.32s}.apparait:nth-child(6){animation-delay:.4s}
-@keyframes apparait{to{opacity:1;transform:none}}
-@media (max-width:640px){.ruban{bottom:-18%;height:45%}}
-@media (prefers-reduced-motion:reduce){.ruban i,.etat i{animation:none}.apparait{animation:none;opacity:1;transform:none}}
+<style>@font-face{font-family:"Ephesis";src:url(/polices/ephesis.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(/polices/great-vibes.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(/polices/red-hat-display.woff2) format("woff2");font-weight:500 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/polices/red-hat-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--couleur-fond:#F2F5FA;--couleur-nuit:#0E1631;--couleur-bleu:#2F5BFF;--couleur-blanc:#FFFFFF;--couleur-gris:#4A5570;--couleur-ligne:#D6DCE8;--couleur-bleu-pale:#E3EAFF;--couleur-bleu-fonce:#2248E0;--couleur-focus:#2F5BFF;--couleur-texte-clair:#C5CDE3;--police-signature:"Ephesis",cursive;--police-prenom:var(--police-signature);--police-famille:"Great Vibes","Ephesis",cursive;--police-titre:"Red Hat Display",system-ui,sans-serif;--police-texte:"Red Hat Text",system-ui,sans-serif;--rayon-bouton:999px;--rayon-carte:22px;--rayon-bloc:44px}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--couleur-fond);color:var(--couleur-nuit);font:18px/1.65 var(--police-texte);text-rendering:optimizeLegibility}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.lu{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--couleur-bleu);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--couleur-focus);outline-offset:3px;border-radius:4px}
+strong{font-weight:700}
+.entete{position:absolute;top:0;left:0;right:0;z-index:3;background:var(--couleur-fond);border-bottom:1px solid var(--couleur-ligne)}
+.entete .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.signe-court{color:var(--couleur-nuit);text-decoration:none;font-size:30px;line-height:1;white-space:nowrap}
+.signe-court .prenom{font-family:var(--police-prenom);font-size:1.08em}
+.signe-court .famille{font-family:var(--police-famille);color:var(--couleur-bleu);font-size:.9em}
+.nav-large{display:flex;gap:26px;margin-left:auto;font-size:15px;align-items:center}
+.nav-large a,.menu a{color:var(--couleur-nuit);text-decoration:none;white-space:nowrap}
+.nav-large a:hover,.menu a:hover{text-decoration:underline}
+.nav-large .langue,.menu .langue{color:var(--couleur-gris)}
+.menu{display:none;margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;font:600 15px/1 var(--police-texte);padding:14px 4px;min-height:44px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:-16px;top:52px;background:var(--couleur-blanc);border:1px solid var(--couleur-ligne);border-radius:14px;padding:8px 0;min-width:200px;display:flex;flex-direction:column}
+.menu nav a{padding:12px 20px;font-size:16px}
+.scene{position:relative}
+.hero{position:relative;overflow:hidden;min-height:100vh;padding:132px 0 calc(min(46vh,440px) + 24px);
+  background:radial-gradient(ellipse 70% 60% at 28% 78%,#17377A 0%,var(--couleur-nuit) 70%);color:#fff}
+.hero-grille{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nom{margin:0;line-height:.85;--ligne:clamp(88px,12.5vw,186px)}
+.nom>span:not(.lu){display:block}
+.nom .prenom{font:400 calc(var(--ligne)*1.08)/1 var(--police-prenom);color:#fff}
+.nom .famille{font:400 calc(var(--ligne)*.9)/1 var(--police-famille);color:var(--couleur-bleu);padding-left:.9em;margin-top:-.2em}
+h1{font:600 clamp(38px,4vw,56px)/1.05 var(--police-titre);letter-spacing:-.025em;margin:0 0 18px;color:#fff}
+.sous{font-size:19px;color:var(--couleur-texte-clair);margin:0 0 26px;max-width:36ch}
+.indice{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.2 var(--police-texte);color:var(--couleur-texte-clair);margin:0}
+.indice svg{width:12px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fils{position:absolute;left:0;bottom:0;width:100%;height:min(46vh,440px);pointer-events:none;z-index:0}
+.repli path{fill:none;stroke-width:1.5;stroke-linecap:round}
+.bloc{padding:112px 0}
+h2{font:600 clamp(30px,3vw,42px)/1.12 var(--police-titre);letter-spacing:-.025em;margin:0 0 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.signe{width:44px;height:16px;flex:none}
+.bloc p{margin:0 0 20px;max-width:66ch}
+.grand{font:500 clamp(26px,2.6vw,34px)/1.3 var(--police-titre);letter-spacing:-.02em}
+.chapo{font-size:21px;line-height:1.55;color:var(--couleur-gris)}
+.mention{font-size:14px;color:var(--couleur-gris)}
+.lien{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.fleche{width:18px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.lien:hover .fleche{transform:translateX(3px)}
+.cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.carte{background:var(--couleur-blanc);border:1px solid var(--couleur-ligne);border-top:5px solid;border-radius:var(--rayon-carte);padding:32px 32px 28px;display:flex;flex-direction:column;gap:6px}
+.carte p{margin:0 0 14px}
+.carte .lien{margin-top:auto}
+.carte-cabinet{border-top-color:#201F58}
+.carte-messager{border-top-color:#B82C65}
+.mono{width:48px;height:auto;margin-bottom:14px}
+.choix{margin-top:40px;padding-top:36px;border-top:1px solid var(--couleur-ligne)}
+.question{font:600 clamp(24px,2.2vw,30px)/1.25 var(--police-titre);letter-spacing:-.02em}
+.chemins{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.chemin{background:var(--couleur-blanc);border:1px solid var(--couleur-ligne);border-radius:16px;padding:20px 24px}
+.chemin .reponse{font-weight:600;margin:0 0 8px}
+.accroche{color:var(--couleur-gris);margin:0 0 12px}
+.appels{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+.bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:var(--rayon-bouton);font:600 16px/1 var(--police-texte);text-decoration:none;border:2px solid var(--couleur-bleu);transition:transform .18s}
+.bouton.plein{background:var(--couleur-bleu);color:#fff}
+.bouton.trait{color:var(--couleur-bleu-fonce);border-color:var(--couleur-bleu-fonce);background:transparent}
+.bouton:hover{transform:translateY(-1px)}
+.bouton:active{transform:translateY(1px)}
+.choix-boutons{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.choix-boutons[hidden]{display:none}
+.choix-bouton{font:600 16px/1.2 var(--police-texte);color:var(--couleur-nuit);background:var(--couleur-blanc);border:1.5px solid var(--couleur-gris);border-radius:var(--rayon-bouton);padding:12px 20px;display:inline-flex;align-items:center;gap:10px;text-align:left;min-height:48px;cursor:pointer}
+.choix-bouton:hover{border-color:var(--couleur-bleu)}
+.choix-bouton::before{content:"";box-sizing:border-box;flex:none;width:16px;height:16px;border:2px solid var(--couleur-gris);border-radius:50%}
+.choix-bouton[aria-pressed="true"]::before{border:5px solid var(--couleur-bleu-fonce)}
+.choix-bouton[aria-pressed="true"]{border-color:var(--couleur-bleu-fonce);background:var(--couleur-bleu-pale);color:var(--couleur-bleu-fonce)}
+.choix-actif .chemin{display:none}
+.choix-actif .chemin.actif{display:block}
+.choix-actif .chemin .reponse{display:none}
+.pied{background:var(--couleur-blanc);border-top:1px solid var(--couleur-ligne);padding:40px 0 48px;font-size:15px}
+.pied .wrap{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.pied-nom{font:600 16px/1 var(--police-titre);margin:0}
+.pied ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:24px;flex-wrap:wrap}
+.pied a{color:var(--couleur-nuit)}
+@media (max-width:960px){
+  .wrap{padding:0 22px}
+  .nav-large{display:none}.menu{display:block}
+  .hero{padding:108px 0 calc(300px + 16px)}.fils{height:300px}
+  .hero-grille{grid-template-columns:1fr;gap:18px}
+  .nom{--ligne:clamp(64px,19vw,120px)}
+  .sous{font-size:17px}
+  .bloc{padding:72px 0}
+  .cartes{grid-template-columns:1fr}
+  .pied ul{margin:0;flex-direction:column;gap:12px}
+  .pied a{display:inline-block;padding:6px 0}
+  body{font-size:17px}
+  .bouton,.fleche{transition-duration:.3s}
+}
+@media (prefers-reduced-motion:reduce){.fleche,.bouton{transition:none}.bouton:hover,.bouton:active,.lien:hover .fleche{transform:none}}
+.hero-grille{grid-template-columns:1.2fr .8fr}
+.bloc-qui .grille{display:grid;grid-template-columns:5fr 7fr;gap:56px}
+.bloc-qui .grand{margin-bottom:18px}
+.fils-regard{background:var(--couleur-blanc);padding:112px 0}
+.fils-regard>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fils-regard .bloc{padding:48px 44px 40px;border-radius:var(--rayon-bloc)}
+.fils-regard .bloc .wrap{padding:0}
+.fil-bleu{background:var(--couleur-bleu-pale)}
+.fil-or{background:#FCF0D4}
+.fil-or .lien{color:var(--couleur-bleu-fonce)}
+.fil-bleu .lien{color:var(--couleur-bleu-fonce)}
+.fils-regard h2{font-size:clamp(26px,2.4vw,34px)}
+.bloc-relie .grille{max-width:860px;margin:0 auto}
+.bloc-relie h2{justify-content:flex-start}
+.bloc-projets{background:var(--couleur-blanc)}
+.bloc-auj .grille{max-width:860px;margin:0 auto}
+@media (max-width:960px){.bloc-qui .grille{grid-template-columns:1fr;gap:0}.fils-regard{padding:56px 0}.fils-regard>.wrap{grid-template-columns:1fr}.fils-regard .bloc{padding:36px 24px 28px;border-radius:28px}}
+h2{display:block}
+h2 .signe{display:inline-block;vertical-align:.12em;margin-right:14px}
+.choix-actif .chemin{background:none;border:0;padding:0}
+.choix-actif .chemin .accroche{font-size:19px;color:var(--couleur-nuit);border-left:3px solid var(--couleur-ligne);padding-left:18px;margin:4px 0 18px}
+.carte{position:relative}
+.carte-cabinet .mono{position:absolute;top:26px;right:28px;margin:0;width:44px}
+.carte-cabinet p{padding-right:64px}
+.bloc-qui{padding-bottom:72px}
+@media (max-width:960px){.pied .wrap{flex-direction:column;align-items:flex-start;gap:16px}.bloc-qui{padding-bottom:48px}}
+.hero h1{font-size:clamp(44px,5.2vw,76px)}
+@media (max-width:960px){.hero-grille{grid-template-columns:1fr}}
+.pied a{display:inline-block;padding:6px 0}
+.hero .invitation{margin:0 0 22px}
+main{overflow-x:clip}
+.signature{font:500 clamp(22px,2vw,28px)/1.35 var(--police-titre);letter-spacing:-.015em}
+.etiquette{display:inline-block;font:600 13px/1 var(--police-texte);background:var(--couleur-blanc);border:1px solid var(--couleur-gris);border-radius:999px;padding:8px 14px}
+.fils-regard .bloc{display:flex;flex-direction:column}
+.fils-regard .bloc .wrap,.fils-regard .corps{display:flex;flex-direction:column;flex:1;width:100%;margin:0}
+.fils-regard .bloc .signature{margin:0 0 36px;max-width:26ch}
+.fils-regard .bloc .etiquette{margin:auto auto 0 0}
+.bloc-auj .grille{display:grid;grid-template-columns:5fr 7fr;gap:56px;max-width:1240px}
+h2{text-wrap:balance}.bloc p{text-wrap:pretty}
+.bloc-fil{scroll-margin-top:40px}
+@font-face{font-family:"Red Hat Display Italique";src:url(/polices/red-hat-display-italique.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+.bloc-relie h2{font-family:"Red Hat Display Italique",var(--police-titre);font-style:italic;margin:0;text-align:center;font-size:clamp(34px,4.4vw,60px)}
+.encre{display:inline-block;padding:.3em .4em;margin:-.3em -.4em}
+main{position:relative}
+.hero{padding-top:108px;padding-bottom:calc(min(46vh,440px) + 44px)}
+.hero .indice{position:absolute;z-index:1;left:0;right:0;bottom:calc(min(46vh,440px) + 8px);width:max-content;margin:0 auto}
+@media (max-width:960px){.bloc-auj .grille{grid-template-columns:1fr;gap:0}.bloc-relie h2{font-size:clamp(24px,7.6vw,44px)}.fils-regard .bloc .signature{margin-bottom:28px}
+  .hero{padding-bottom:calc(300px + 44px)}.hero .indice{bottom:calc(300px + 8px)}}
+.anim .rev:not(.vu):not(.encours){opacity:0}
+.anim .encours{--g:linear-gradient(100deg,#000 47.5%,transparent 52.5%);-webkit-mask:var(--g) 100% 0/230% 100% no-repeat;mask:var(--g) 100% 0/230% 100% no-repeat}
+.etincelle,.poussiere,.trainee{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.trainee{width:1px;height:1px;overflow:visible;opacity:0;transition:opacity .3s;color:var(--couleur-bleu)}
+.trainee.nuit{color:#fff}.trainee.visible{opacity:1}
+.etincelle{width:0;height:0;opacity:0;transition:opacity .25s;color:var(--couleur-bleu);--halo:rgba(47,91,255,.22)}
+.etincelle.nuit{color:#fff;--halo:rgba(255,255,255,.28)}
+.etincelle.visible{opacity:1}
+.etincelle::before{content:"";position:absolute;inset:-17px;border-radius:50%;background:radial-gradient(circle,var(--halo),transparent 68%)}
+.etincelle svg{position:absolute;left:-13px;top:-13px;width:26px;height:26px;fill:currentColor}
+.etincelle.visible svg{animation:scintille .7s ease-in-out infinite alternate}
+.poussiere{width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--couleur-or,#F2B544);opacity:0}
+@keyframes scintille{from{transform:scale(.72) rotate(-8deg)}to{transform:scale(1.12) rotate(10deg)}}
+@keyframes pointe{0%,100%{transform:none}50%{transform:translateY(5px)}}
+.anim .indice.vu svg{animation:pointe .6s ease-in-out .3s 2 both}
+.js:not(.sans-tresse) .repli{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.anim .rev{opacity:1!important;-webkit-mask:none!important;mask:none!important}.etincelle,.poussiere,.trainee{display:none}.anim .indice svg{animation:none!important}}
+@media print{.anim .rev{opacity:1!important;-webkit-mask:none!important;mask:none!important}.etincelle,.poussiere,.trainee{display:none}}
+.carte .etiquette{align-self:flex-start;margin:0}.carte-cabinet .etiquette{padding-right:14px}
 </style>
+<script>(function(h){h.classList.add("js");window.entree=new Promise(function(ok){
+if(h.dataset.etat!=="anime"||matchMedia("(prefers-reduced-motion: reduce)").matches)return ok(false);
+h.classList.add("anim");var j=function(){ok(true)};setTimeout(j,1200);
+addEventListener("load",function(){if(!window.ETINCELLE)h.classList.remove("anim")});
+Promise.all([document.fonts.load('40px "Ephesis"'),document.fonts.load('40px "Great Vibes"')]).then(j,j)})})(document.documentElement)</script>
 </head>
 <body>
-<div class="page">
-  <header>
-    <img src="/favicon.svg" alt="" width="38" height="38">
-    <span class="marque">inard<b>.</b>re</span>
-  </header>
-  <main>
-    <p class="etat apparait"><i aria-hidden="true"></i>Site en préparation</p>
-    <h1 class="apparait">Ludovic Inard</h1>
-    <p class="cabinet apparait">LVCI-Inard.re, cabinet de conseil et de coaching numérique</p>
-    <p class="baseline apparait">Maîtrisons votre informatique, avec un cap clair et un plan d'action en main</p>
-    <div class="contact apparait">
-      <a class="bouton" href="mailto:ludovic@inard.re">Écrire à Ludovic</a>
-      <span>ludovic@inard.re</span>
+<header class="entete"><div class="wrap">
+  <a class="signe-court" href="/"><span class="lu">Ludovic Inard</span><span class="prenom" aria-hidden="true">Ludovic</span> <span class="famille" aria-hidden="true">Inard</span></a>
+  <nav class="nav-large" aria-label="Principale"><a href="/#qui">Qui je suis</a><a href="/#bleu">Fil bleu</a><a href="/#or">Fil d&#x27;or</a><a href="/#ensemble">Ensemble</a><a href="/#projets">Projets</a><a href="/#aujourdhui">Aujourd&#x27;hui</a><a href="/contact/">Contact</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Principale (téléphone)"><a href="/#qui">Qui je suis</a><a href="/#bleu">Fil bleu</a><a href="/#or">Fil d&#x27;or</a><a href="/#ensemble">Ensemble</a><a href="/#projets">Projets</a><a href="/#aujourdhui">Aujourd&#x27;hui</a><a href="/contact/">Contact</a></nav></details>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="t-bienvenue">
+  <svg class="fils" data-decor viewBox="0 0 1584 396" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g class="repli"><path d="M0 166.5L24 187.1L48 206.1L72 222.9L96 236.4L120 245.9L144 250.6L168 250.2L192 244.5L216 233.7L240 218.2L264 199.1L288 177.5L312 155L336 133.2L360 114L384 98.9L408 89.6L432 87L456 91.7L480 103.9L504 122.9L528 147.5L552 176.1L576 206.4L600 236.3L624 263.2L648 285.1L672 300.1L696 307.1L720 305.9L744 297.2L768 282.1L792 262.6L816 241L840 220.1L864 202.9L888 191.8L912 189.2L936 196.5L960 214L984 241.2L1008 276.2L1032 316.5L1056 358.4L1080 398.1L1104 431.8L1128 456.4L1152 469.9L1176 471.7L1200 463.1L1224 447.3" stroke="#2F5BFF"/><path d="M0 103.5L24 88.7L48 75.4L72 64.4L96 56.6L120 52.9L144 53.9L168 60.1L192 71.6L216 88.2L240 109.4L264 134.3L288 161.6L312 189.9L336 217.4L360 242.4L384 263.2L408 278.3L432 286.7L456 287.7L480 281.3L504 268.1L528 249.2L552 226.4L576 201.8L600 177.7L624 156.5L648 140.4L672 131.2L696 129.9L720 137.3L744 153.5L768 177.3L792 206.8L816 239.6L840 273L864 304.1L888 330.2L912 349.1L936 359.4L960 360.8L984 353.7L1008 340L1032 322.5L1056 304.5L1080 290L1104 282.7L1128 285.8L1152 301.3L1176 329.8L1200 369.9L1224 418.5" stroke="#F2B544"/></g></svg>
+  <div class="wrap hero-grille">
+    <p class="nom"><span class="lu">Ludovic Inard</span><span class="prenom" aria-hidden="true"><span class="encre rev">Ludovic</span></span><span class="famille" aria-hidden="true"><span class="encre rev">Inard</span></span></p>
+    <div class="hero-texte">
+      <h1 id="t-bienvenue" class="rev">Bienvenue</h1>
+      <p class="sous invitation rev">Je vous invite à me découvrir en défilant.</p>
     </div>
-    <p class="en apparait" lang="en"><strong>Website coming soon.</strong> LVCI-Inard.re is Ludovic Inard's digital consulting and coaching practice. Let's take control of your IT, with a clear course and an action plan in hand. Contact: <a href="mailto:ludovic@inard.re">ludovic@inard.re</a></p>
-  </main>
-  <footer>© 2026 Ludovic Inard · LVCI-Inard.re</footer>
-  <div class="ruban" aria-hidden="true"><i></i><i></i><i></i></div>
-</div>
+  </div>
+  <p class="indice rev"><span>Défiler</span><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5"/></svg></p>
+</section>
+<section class="bloc bloc-qui" id="qui" aria-labelledby="t-h_qui"><div class="wrap grille rev bloc-rev">
+  <div class="tete"><h2 id="t-h_qui"><span>Qui je suis</span></h2></div>
+  <div class="corps"><p class="grand">Je m&#x27;appelle Ludovic Inard.</p><p class="chapo">Enfant, j&#x27;ai appris à programmer tout seul, par curiosité. Je suis resté curieux, et l&#x27;informatique est devenue mon métier. J&#x27;ai un côté rationnel, qui aime comprendre et réparer. Je suis aussi sensible, et je m&#x27;intéresse d&#x27;abord aux personnes : ce sont les rencontres qui donnent du sens à mon travail, et j&#x27;aime voir les gens grandir.</p></div>
+</div></section>
+<div class="fils-regard" id="fils"><div class="wrap"><section class="bloc bloc-fil fil-bleu" id="bleu" aria-labelledby="t-h_bleu"><div class="wrap">
+  <h2 id="t-h_bleu"><svg class="signe" viewBox="0 0 44 16" aria-hidden="true"><path d="M2 11C10 1 18 1 24 7s12 6 18-3" stroke="#2F5BFF" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M24 7c3 3 6 4.5 9 4.5" stroke="#1E3CC0" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span>Mon fil bleu : protéger et réparer</span></h2>
+  <div class="corps"><p class="signature">Ce qui a de la valeur se protège ; ce qui casse se répare.</p><p class="etiquette">Bientôt disponible</p></div>
+</div></section>
+<section class="bloc bloc-fil fil-or" id="or" aria-labelledby="t-h_or"><div class="wrap">
+  <h2 id="t-h_or"><svg class="signe" viewBox="0 0 44 16" aria-hidden="true"><path d="M2 11C10 1 18 1 24 7s12 6 18-3" stroke="#F2B544" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M24 7c3 3 6 4.5 9 4.5" stroke="#C58A22" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span>Mon fil d&#x27;or : comprendre et augmenter</span></h2>
+  <div class="corps"><p class="signature">Comprendre d&#x27;abord, décider ensuite, et se faire aider par l&#x27;IA sans s&#x27;y perdre.</p><p class="etiquette">Bientôt disponible</p></div>
+</div></section></div></div>
+<section class="bloc bloc-relie" id="ensemble" aria-labelledby="t-h_relie"><div class="wrap rev bloc-rev">
+  <h2 id="t-h_relie"><span>Accomplir ensemble ce qui semblait impossible</span></h2>
+</div></section>
+<section class="bloc bloc-projets" id="projets" aria-labelledby="t-h_projets"><div class="wrap rev bloc-rev">
+  <h2 id="t-h_projets"><span>Projets</span></h2>
+  <ul class="cartes">
+    <li class="carte carte-cabinet"><img class="mono" src="/images/lvci-monogramme-nuit.svg" alt="" width="48" height="42">
+      <p><strong>LVCI</strong><span>, mon cabinet de conseil et de coaching numérique.</span></p><p class="etiquette">Bientôt disponible</p></li>
+    <li class="carte carte-messager">
+      <p><strong>Le Messager XYZ</strong><span>, un projet de second cerveau que je porte, bientôt disponible.</span></p></li>
+  </ul>
+</div></section>
+<section class="bloc bloc-auj" id="aujourdhui" aria-labelledby="t-h_auj"><div class="wrap grille rev bloc-rev">
+  <div class="tete"><h2 id="t-h_auj"><span>Aujourd&#x27;hui et ce que je cherche</span></h2></div>
+  <div class="corps">
+    <p><strong>Aujourd&#x27;hui.</strong> <span>LVCI, mon cabinet de conseil et de coaching numérique, est en lancement, et Le Messager XYZ, le projet de second cerveau que je porte, se prépare. Ce que je cherche : un poste de direction ou une mission longue, des missions de coaching ou de conseil, ou encore un projet à construire avec des associés. Si l&#x27;un de ces chemins vous parle, écrivez-moi.</span></p>
+    <div class="choix">
+      <p class="question" id="question">Qu&#x27;est-ce qui vous amène ?</p>
+      <div class="choix-boutons" role="group" aria-labelledby="question" hidden><button type="button" class="choix-bouton" data-pour="poste" aria-pressed="false"><span>Un poste ou une mission longue</span></button><button type="button" class="choix-bouton" data-pour="conseil" aria-pressed="false"><span>Un accompagnement ou un conseil</span></button><button type="button" class="choix-bouton" data-pour="projet" aria-pressed="false"><span>Un projet à construire ensemble</span></button><button type="button" class="choix-bouton" data-pour="defaut" aria-pressed="false"><span>Je veux simplement faire connaissance</span></button></div>
+      <ul class="chemins" aria-live="polite"><li class="chemin" data-chemin="defaut" id="chemin-defaut">
+      <p class="reponse">Je veux simplement faire connaissance</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Écrivez-moi</span></a></p></li><li class="chemin" data-chemin="poste" id="chemin-poste">
+      <p class="reponse">Un poste ou une mission longue</p><p class="accroche">Un DSI qui a déjà tenu des postes difficiles, qu&#x27;il s&#x27;agisse de redresser un service en crise, de tenir la sécurité ou de porter une stratégie jusqu&#x27;à la direction.</p><p class="accroche">Quelqu&#x27;un qui tient un poste de direction dès le premier jour, et pour la durée qu&#x27;il vous faut.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Parlons de votre mission</span></a><a class="bouton trait" href="/parcours/"><span>Lire mon parcours</span></a></p></li><li class="chemin" data-chemin="conseil" id="chemin-conseil">
+      <p class="reponse">Un accompagnement ou un conseil</p><p class="accroche">Reprendre le contrôle de votre informatique et de l&#x27;IA, sans jargon, en gardant la décision.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Écrivez-moi</span></a></p></li><li class="chemin" data-chemin="projet" id="chemin-projet">
+      <p class="reponse">Un projet à construire ensemble</p><p class="accroche">Un associé qui a déjà dirigé une entreprise, levé des fonds et construit des équipes, et qui sait réparer quand ça casse.</p><p class="appels"><a class="bouton plein" href="/contact/"><span>Proposer un échange</span></a><a class="bouton trait" href="/#fils"><span>Découvrir mes fils et mes projets</span></a></p></li></ul>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="pied"><div class="wrap">
+  <p class="pied-nom">inard.re</p>
+  <ul><li><a href="mailto:ludovic@inard.re">ludovic@inard.re</a></li><li><a href="https://www.linkedin.com/in/ludovic-inard-8066199/">LinkedIn</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/mentions-legales/#confidentialite">Confidentialité</a></li></ul>
+</div></footer>
+<script src="/tresse.js"></script>
+<script>
+(function () {
+  var h = document.documentElement;
+  var choix = document.querySelector(".choix"), boutons = choix.querySelectorAll(".choix-bouton");
+  choix.querySelector(".choix-boutons").hidden = false; choix.classList.add("choix-actif");
+  function choisir(id) {
+    boutons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pour === id ? "true" : "false"); });
+    choix.querySelectorAll(".chemin").forEach(function (c) { c.classList.toggle("actif", c.dataset.chemin === id); });
+  }
+  boutons.forEach(function (b) { b.addEventListener("click", function () { choisir(b.dataset.pour); }); });
+  choisir(h.dataset.choix || "defaut");
+  var menu = document.querySelector(".menu"); menu.addEventListener("click", function (e) { if (e.target.closest("a")) menu.open = false; });
+  var ENTREE = { ".prenom .encre": [0, 1300], ".famille .encre": [260, 1050], "#t-bienvenue": [380, 850], ".invitation": [240, 1000], ".hero .indice": [380, 480] },
+      TRESSE = [480, 2600], BLOC = { trace: 2200, trajet: 320, accel: 0.9, mini: 1500, seul: 1200 },   
+      TRAINEE = { temps: 260, longueur: 150, demi: 3.2 };
+  var svg = document.querySelector(".fils"), anim = h.classList.contains("anim"), t = null;
+  function vis() { var b = svg.getBoundingClientRect(), s = Math.max(b.width / TresseV1.W, b.height / TresseV1.H); return b.width / s; }
+  if (window.TresseV1) { var t0 = performance.now(); t = TresseV1.dessine(svg, { piste: "a", fond: "nuit", reduit: !anim });
+    window.TRESSE_MS = Math.round((performance.now() - t0) * 10) / 10; t.regle(anim ? 0 : 1, vis()); } else h.classList.add("sans-tresse");
+  if (!anim) return;
+  document.querySelectorAll(matchMedia("(max-width:960px)").matches ? ".fils-regard .bloc-fil" : ".fils-regard>.wrap").forEach(function (b) { b.classList.add("rev", "bloc-rev"); });
+  var main = document.querySelector("main"), hero = document.querySelector(".hero"), et = document.createElement("span"), grains = [], g = 0;
+  et.className = "etincelle"; et.setAttribute("aria-hidden", "true");
+  et.innerHTML = '<svg viewBox="-12 -12 24 24"><path d="M0-12Q1.6-1.6 12 0 1.6 1.6 0 12-1.6 1.6-12 0-1.6-1.6 0-12Z"/></svg>';
+  main.appendChild(et);
+  var tr = document.createElement("div"), hist = [];
+  tr.innerHTML = '<svg class="trainee" aria-hidden="true"><linearGradient id="trainee-g" gradientUnits="userSpaceOnUse"><stop stop-color="currentColor" stop-opacity=".9"/><stop offset=".4" stop-color="#F2B544" stop-opacity=".7"/><stop offset="1" stop-color="#F2B544" stop-opacity="0"/></linearGradient><path fill="url(#trainee-g)"/></svg>';
+  tr = tr.firstChild; main.insertBefore(tr, et);
+  var trd = tr.querySelector("path"), trg = tr.querySelector("linearGradient");
+  for (var i = 0; i < 18; i++) { var d = document.createElement("span"); d.className = "poussiere"; d.setAttribute("aria-hidden", "true"); d.style.width = d.style.height = 3 + i % 3 + "px"; main.appendChild(d); grains.push(d); }
+  var file = [], cours = null, pos = null, tourne = false, nb = 0, entree = true, dernier = 0, hate = false;
+  window.ETINCELLE = { ordre: [], traces: [] };
+  function voit(oui) { et.classList.toggle("visible", oui); tr.classList.toggle("visible", oui); if (!oui) hist = []; }
+  function doux(u) { return (1 - Math.cos(Math.PI * u)) / 2; }
+  function place(el, e) {
+    var r = el.getBoundingClientRect(), m = main.getBoundingClientRect(), n = Math.max(1, Math.min(3, Math.round(r.width / 220))), haut = r.top, bas = r.bottom;
+    if (el.classList.contains("bloc-rev")) { haut = Math.max(haut, Math.min(80, bas)); bas = Math.max(haut, Math.min(bas, innerHeight)); }   
+    var c = (haut + bas) / 2 - (r.top + r.bottom) / 2, dy = c + Math.min((bas - haut) * 0.26, 44) * Math.sin(2 * Math.PI * n * e);
+    return { x: r.left - m.left + r.width * e - 0.176 * dy, y: r.top - m.top + r.height / 2 + dy };
+  }
+  function traine(p, ms) {
+    if (hist.length && Math.abs(p.x - hist[0].x) + Math.abs(p.y - hist[0].y) > 220) hist = [];
+    hist.unshift({ x: p.x, y: p.y, t: ms });
+    var L = [0], k = 1;
+    for (; k < hist.length; k++) { var l = L[k - 1] + Math.sqrt(Math.pow(hist[k].x - hist[k - 1].x, 2) + Math.pow(hist[k].y - hist[k - 1].y, 2)); if (ms - hist[k].t > TRAINEE.temps || l > TRAINEE.longueur) break; L.push(l); }
+    hist.length = k; var tot = L[k - 1]; if (k < 3 || tot < 4) return trd.setAttribute("d", "");
+    var P = hist.map(function (o, i) { var n = Math.min(i, k - 1 - i, 4), x = 0, y = 0; for (var j = i - n; j <= i + n; j++) { x += hist[j].x; y += hist[j].y; } return { x: x / (2 * n + 1), y: y / (2 * n + 1) }; }), a = "", b = "";
+    for (var i = 0; i < k; i++) { var q = P[Math.max(0, i - 1)], s = P[Math.min(k - 1, i + 1)], dx = s.x - q.x, dy = s.y - q.y, n = Math.sqrt(dx * dx + dy * dy) || 1, w = TRAINEE.demi * (1 - L[i] / tot);
+      a += (i ? "L" : "M") + (P[i].x - dy / n * w).toFixed(1) + " " + (P[i].y + dx / n * w).toFixed(1); b = "L" + (P[i].x + dy / n * w).toFixed(1) + " " + (P[i].y - dx / n * w).toFixed(1) + b; }
+    trd.setAttribute("d", a + b + "Z");
+    var f = hist[k - 1]; trg.setAttribute("x1", p.x); trg.setAttribute("y1", p.y); trg.setAttribute("x2", f.x); trg.setAttribute("y2", f.y);
+  }
+  function pose(p, ms) {
+    pos = p; et.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px)";
+    var nuit = p.y < hero.offsetHeight; et.classList.toggle("nuit", nuit); tr.classList.toggle("nuit", nuit); traine(p, ms);
+    if (ms - dernier > 45) { dernier = ms; var q = grains[g++ % grains.length], a = (g * 2.4) % 6.28;
+      var b = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px)";
+      q.animate([{ opacity: 0.95, transform: b }, { opacity: 0, transform: b + " translate(" + (Math.cos(a) * 12).toFixed(1) + "px," + (10 + Math.sin(a) * 10).toFixed(1) + "px) scale(.3)" }], { duration: 780, easing: "ease-out" }); }
+  }
+  function ouvre(el, e) { var v = ((1.15 - e) / 1.3 * 100).toFixed(2) + "% 0"; el.style.webkitMaskPosition = v; el.style.maskPosition = v; }
+  function montre(el) { if (el.classList.contains("vu")) return; el.classList.remove("encours"); el.classList.add("vu"); el.style.webkitMaskPosition = el.style.maskPosition = "";
+    window.ETINCELLE.ordre.push(el.id || el.className); }
+  function lance() { if (!tourne) { tourne = true; requestAnimationFrame(image); } }
+  function prend(ms) {
+    while (file.length > 1 && file[0].bloc) { var f = file.shift(); nb++; seul(f.el, -0.06, BLOC.seul); }
+    while (file.length) { var c = file.shift();
+      if (c.el && c.el.classList.contains("vu")) continue;
+      if (c.el && c.el.getBoundingClientRect().bottom < 0) { montre(c.el); continue; }       
+      if (c.bloc) { c.trace = Math.max(BLOC.mini, BLOC.trace * Math.pow(BLOC.accel, nb++)) * (0.6 + 0.4 * Math.min(1, c.el.offsetWidth / 1200));
+        c.trajet = hate ? 200 : BLOC.trajet; hate = false; window.ETINCELLE.traces.push(Math.round(c.trace)); }
+      c.t = ms; c.de = pos; return c; }
+    return null;
+  }
+  function seul(el, e0, duree) { if (el.classList.contains("vu")) return; el.classList.add("encours"); var debut = null;
+    requestAnimationFrame(function pas(ms) { if (debut === null) debut = ms; if (el.classList.contains("vu")) return;
+      var w = Math.min(1, (ms - debut) / duree); ouvre(el, e0 + (1.06 - e0) * w * (2 - w)); if (w < 1) requestAnimationFrame(pas); else montre(el); }); }
+  function image(ms) {
+    if (cours && cours.bloc && file.length) { var reste = cours.debut ? cours.trace - (ms - cours.debut) : cours.trace;
+      if (reste > 150) { seul(cours.el, cours.debut ? -0.06 + 1.12 * doux(1 - reste / cours.trace) : -0.06, Math.max(400, Math.min(reste, BLOC.seul))); cours = null; hate = true; } }
+    if (!cours && !(cours = prend(ms))) { tourne = false; voit(false); return; }
+    var c = cours, but = c.el ? place(c.el, -0.06) : depart(), u = c.trajet ? Math.min(1, (ms - c.t) / c.trajet) : 1;
+    if (c.de && Math.abs(but.y - c.de.y) > innerHeight) c.de = null;                          
+    if (u < 1 && c.de) { var v = doux(u), dx = but.x - c.de.x, dy = but.y - c.de.y;
+      voit(true);
+      pose({ x: c.de.x + dx * v, y: c.de.y + dy * v - Math.min(46, Math.sqrt(dx * dx + dy * dy) * 0.14) * Math.sin(Math.PI * v) }, ms); }
+    else if (!c.el) { cours = null; tresse(TRESSE[1]); }                                     
+    else { if (!c.debut) { c.debut = ms; c.el.classList.add("encours"); voit(true); }
+      var w = Math.min(1, (ms - c.debut) / c.trace), e = -0.06 + 1.12 * doux(w);
+      ouvre(c.el, e); pose(place(c.el, e), ms);
+      if (w >= 1) { montre(c.el); cours = null; } }
+    requestAnimationFrame(image);
+  }
+  function depart() { var b = svg.getBoundingClientRect(), m = main.getBoundingClientRect(), s = Math.max(b.width / TresseV1.W, b.height / TresseV1.H);
+    return { x: 4, y: b.bottom - m.top - (TresseV1.H - 135) * s }; }
+  var partie = false;
+  function tresse(duree) {
+    if (partie || !t) return; partie = true; entree = false; var debut = null;
+    requestAnimationFrame(function pas(ms) { if (debut === null) debut = ms;
+      var u = Math.min(1, (ms - debut) / duree); t.regle(u < 1 ? doux(u) : 1, vis());
+      if (u < 1) requestAnimationFrame(pas); else window.TRESSE_FINIE = true; });
+  }
+  function abrege() { if (!entree || scrollY < innerHeight * 0.25) return; entree = false;
+    file = file.filter(function (c) { return c.bloc; }); if (cours && !cours.bloc) cours = null;
+    hero.querySelectorAll(".rev").forEach(montre); tresse(900); }
+  window.entree.then(function () {
+    for (var k in ENTREE) file.push({ el: document.querySelector(k), trajet: ENTREE[k][0], trace: ENTREE[k][1] });
+    if (t) file.push({ trajet: TRESSE[0] }); else entree = false;
+    addEventListener("scroll", abrege, { passive: true }); abrege(); lance();
+    var blocs = document.querySelectorAll(".rev.bloc-rev");
+    if (typeof IntersectionObserver !== "function") return blocs.forEach(montre);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) {
+      if (x.isIntersecting) { io.unobserve(x.target); file.push({ el: x.target, bloc: true }); }
+      else if (x.boundingClientRect.bottom < 0) { io.unobserve(x.target); montre(x.target); } }); lance(); }, { rootMargin: "0px 0px -14% 0px" });
+    blocs.forEach(function (b) { io.observe(b); });
+  });
+  addEventListener("focusin", function (e) { var b = e.target.closest && e.target.closest(".rev"); if (b) { if (cours && cours.el === b) cours = null; montre(b); } });
+})();
+</script>
 </body>
 </html>

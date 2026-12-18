@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inard.re/sitemap.xml
